@@ -7,7 +7,7 @@ export const profile = {
   intro:
     "Azure Automation Engineer at BRAC IT. By morning I automate Azure and keep CI/CD pipelines flowing. By night I study AI, cloud and microservices, because my pipelines sleep but I don't.",
   description:
-    'Tashdid Alam is an Azure Automation Engineer in Dhaka with 4+ years in cloud and DevOps, 7 certifications, and projects in Bicep, GitOps and Kubernetes.',
+    'Tashdid Alam is an Azure Automation Engineer in Dhaka with 4+ years in cloud and DevOps, 7 certifications, and projects in AWS, Terraform, Bicep, GitOps and Kubernetes.',
   availability: 'Open to remote roles, and happy to talk about cloud and DevOps solutions.',
   email: 'tashdidnazib@gmail.com',
   about: [

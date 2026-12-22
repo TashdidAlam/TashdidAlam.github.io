@@ -1,5 +1,13 @@
 export const projects = [
   {
+    title: 'AWS DevSecOps pipeline',
+    text: 'A web app goes from pull request to production on AWS through automatic security checks. The image is built once, scanned and signed, then staging and production run that same image. GitHub logs in to AWS without stored keys, and Terraform creates and removes the whole environment.',
+    note: 'Tested live in AWS with six bad changes. Each one was stopped.',
+    tools: ['AWS', 'Terraform', 'GitHub Actions', 'ECS Fargate', 'CodeQL', 'Cosign', 'OWASP ZAP'],
+    url: 'https://github.com/TashdidAlam/platform-app',
+    diagram: 'devsecops',
+  },
+  {
     title: 'Azure hub-spoke secure workload',
     text: 'A private Azure platform in modular Bicep. App Service, Azure SQL, Data Factory and Databricks sit behind Private Endpoints, and the hub holds Bastion, Firewall and private DNS. An Azure DevOps pipeline lints the code, previews changes with What-If, and deploys to dev, staging and production.',
     note: 'Tested live in Azure, then torn down to keep the bill happy.',

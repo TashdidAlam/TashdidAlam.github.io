@@ -2,8 +2,20 @@
 interface Props { kind: string }
 const { kind } = Astro.props;
 const envs = ['dev', 'staging', 'production'];
+const steps = ['Pull request checks', 'Build and scan', 'Sign', 'Staging and ZAP scan', 'Approval', 'Production'];
 const colors = ['red', 'orange', 'teal', 'blue', 'violet', 'pink'];
 ---
+
+{kind === 'devsecops' && (
+  <div class="ds" role="img" aria-label="A change passes six steps: pull request checks, build and scan, sign, staging and ZAP scan, approval, production.">
+    {steps.map((s, i) => (
+      <>
+        {i > 0 && <span class="link down"></span>}
+        <p class="box" style={`border-color:var(--${colors[i]})`}>{s}</p>
+      </>
+    ))}
+  </div>
+)}
 
 {kind === 'hub-spoke' && (
   <div class="hs" role="img" aria-label="An Azure DevOps pipeline deploys Bicep code to a hub network and a spoke network. The two networks are peered, and the spoke's services sit behind Private Endpoints.">
@@ -39,6 +51,10 @@ const colors = ['red', 'orange', 'teal', 'blue', 'violet', 'pink'];
   .link.down { width: 2.5px; height: 28px; justify-self: center; background: repeating-linear-gradient(180deg, var(--c) 0 8px, transparent 8px 17px); background-size: 100% 200%; animation-name: flow-down; }
   @keyframes flow { from { background-position-x: -17px; } to { background-position-x: 0; } }
   @keyframes flow-down { from { background-position-y: -17px; } to { background-position-y: 0; } }
+
+  .ds { display: grid; width: min(100%, 260px); justify-self: center; }
+  .ds .box { border-width: 2.5px; }
+  .ds .link.down { height: 18px; grid-column: auto; }
 
   .hs { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1.15fr); }
   .pipe { grid-column: 1 / -1; border-color: var(--violet); border-width: 2.5px; }
