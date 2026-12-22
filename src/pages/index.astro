@@ -37,7 +37,8 @@ const colors = ['violet', 'pink', 'orange', 'teal', 'blue', 'red', 'violet'];
 
     <section class="section" id="projects">
       <div class="wrap">
-        <h2>Projects</h2>
+        <h2>Personal projects</h2>
+        <p class="intro muted">These are my own proof-of-concept builds. The client projects I work on are private, so they stay off this page.</p>
         <div class="projects">
           {projects.map((p) => (
             <article>
@@ -142,6 +143,8 @@ const colors = ['violet', 'pink', 'orange', 'teal', 'blue', 'red', 'violet'];
 
   .tinted { background: var(--tint); }
 
+  #projects h2 { margin-bottom: 10px; }
+  .intro { max-width: 38em; margin-bottom: clamp(28px, 4vw, 44px); }
   .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   article { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
   article .art { background: var(--tint); padding: clamp(18px, 3vw, 32px); display: grid; align-items: center; min-height: 240px; }

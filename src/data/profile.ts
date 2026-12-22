@@ -32,7 +32,7 @@ export const numbers = [
   { value: '4+ years', label: 'in cloud and DevOps' },
   { value: '7', label: 'active certifications' },
   { value: '20-30%', label: 'client cloud costs cut' },
-  { value: '150+', label: 'KodeKloud tasks solved' },
+  { value: '5+', label: 'enterprise client projects' },
 ];
 
 export const links = [
