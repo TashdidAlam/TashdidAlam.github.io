@@ -2,7 +2,7 @@ export const projects = [
   {
     title: 'AWS DevSecOps pipeline',
     text: 'A web app goes from pull request to production on AWS through automatic security checks. The image is built once, scanned and signed, then staging and production run that same image. GitHub logs in to AWS without stored keys, and Terraform creates and removes the whole environment.',
-    note: 'Tested live in AWS with six bad changes. Each one was stopped.',
+    note: '',
     tools: ['AWS', 'Terraform', 'GitHub Actions', 'ECS Fargate', 'CodeQL', 'Cosign', 'OWASP ZAP'],
     url: 'https://github.com/TashdidAlam/platform-app',
     diagram: 'devsecops',
