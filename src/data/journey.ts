@@ -1,10 +1,9 @@
-// Newest first.
 export const journey = [
   {
     role: 'Azure Automation Engineer',
     company: 'BRAC IT',
     period: 'May 2026 - Present',
-    text: 'Automating Azure with Bicep, Python and Azure DevOps pipelines, and supporting Data Factory, Databricks and Data Lake environments.',
+    text: 'Automating Azure with Bicep, Python and Azure DevOps pipelines, and supporting Data Factory, Databricks and Data Lake environments. Cut client cloud costs by 10-15%.',
   },
   {
     role: 'Senior DevOps & Cloud Engineer',

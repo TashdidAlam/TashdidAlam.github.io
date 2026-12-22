@@ -5,14 +5,26 @@ export const profile = {
   city: 'Dhaka',
   headline: 'I turn cloud setup into code that runs again and again.',
   intro:
-    "I'm an Azure Automation Engineer at BRAC IT in Dhaka. Bicep, Python and pipelines by day, AWS and Kubernetes study by night.",
+    "Azure Automation Engineer at BRAC IT. By morning I automate Azure and keep CI/CD pipelines flowing. By night I study AI, cloud and microservices, because my pipelines sleep and I don't.",
   description:
     'Tashdid Alam is an Azure Automation Engineer in Dhaka with 4+ years in cloud and DevOps, 7 certifications, and projects in Bicep, GitOps and Kubernetes.',
   email: 'tashdidnazib@gmail.com',
   about: [
-    "I'm a cloud and DevOps engineer from Bangladesh. Today I automate Azure with Bicep, Python and Azure DevOps pipelines, and keep Data Factory, Databricks and Data Lake environments happy.",
-    'Before that I led a team of infrastructure engineers at BJIT, where we cut client cloud costs by 20-30%.',
-    "Fun fact: I don't always write documentation, but when I do, I make it more mysterious than a Dan Brown novel.",
+    {
+      label: 'Now',
+      color: 'violet',
+      text: 'I automate Azure with Bicep, Python and Azure DevOps pipelines, and keep Data Factory, Databricks and Data Lake environments happy.',
+    },
+    {
+      label: 'Before',
+      color: 'teal',
+      text: 'I led a team of infrastructure engineers at BJIT, where we cut client cloud costs by 20-30%.',
+    },
+    {
+      label: 'Fun fact',
+      color: 'orange',
+      text: "I don't always write documentation, but when I do, I make it more mysterious than a Dan Brown novel.",
+    },
   ],
 };
 

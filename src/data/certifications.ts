@@ -1,4 +1,3 @@
-// badge = file name in src/assets/certs
 const ms = 'https://learn.microsoft.com/en-us/users/tashdidalam-5188/credentials/';
 const credly = 'https://www.credly.com/badges/';
 

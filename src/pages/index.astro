@@ -103,18 +103,18 @@ const colors = ['violet', 'pink', 'orange', 'teal', 'blue', 'red', 'violet'];
         <h2>Toolbox</h2>
         <dl class="tools">
           {toolbox.map((t, i) => (
-            <div style={`--c:var(--${colors[i % colors.length]})`}><dt>{t.group}</dt><dd>{t.tools.join(', ')}</dd></div>
+            <div style={`--c:var(--${colors[i % colors.length]})`}><dt>{t.group}</dt><dd><ul>{t.tools.map((tool, n) => <li style={`--n:${n}`}>{tool}</li>)}</ul></dd></div>
           ))}
         </dl>
       </div>
     </section>
 
-    <section class="section" id="about">
+    <section class="section colourful" id="about">
       <div class="wrap about">
-        <Image src={photo} alt="Tashdid Alam in a navy suit and glasses, smiling" widths={[320, 480, 760]} sizes="(max-width: 760px) 280px, 360px" />
+        <div class="photo"><Image src={photo} alt="Tashdid Alam in a navy suit and glasses, smiling" widths={[320, 480, 760]} sizes="(max-width: 760px) 280px, 360px" /></div>
         <div>
           <h2>About me</h2>
-          {profile.about.map((p) => <p>{p}</p>)}
+          <dl>{profile.about.map((a) => <div style={`--c:var(--${a.color})`}><dt>{a.label}</dt><dd>{a.text}</dd></div>)}</dl>
         </div>
       </div>
     </section>
@@ -127,7 +127,7 @@ const colors = ['violet', 'pink', 'orange', 'teal', 'blue', 'red', 'violet'];
       </div>
     </section>
   </main>
-  <footer class="wrap muted"><p>Built with Astro and published by GitHub Actions. <a href="https://github.com/TashdidAlam/TashdidAlam.github.io">See the code</a></p></footer>
+  <footer class="wrap muted"><p>All rights reserved by @tashdid_alam</p></footer>
 </Base>
 
 <style>
@@ -174,16 +174,27 @@ const colors = ['violet', 'pink', 'orange', 'teal', 'blue', 'red', 'violet'];
   .learning ul { margin-top: 6px; }
 
   .tools { margin: 0; }
-  .tools div { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 4px 24px; padding: 15px 0; border-top: 1px solid var(--line); }
+  .tools div { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 10px 24px; padding: 14px 0; align-items: center; border-top: 1px solid var(--line); }
   .tools div:last-child { border-bottom: 1px solid var(--line); }
   .tools dt { font: 700 1.125rem var(--display); display: flex; align-items: center; gap: 12px; }
   .tools dt::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--c); flex: none; }
   .tools dd { margin: 0; }
+  .tools ul { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tools li { background: var(--card); border: 1.5px solid var(--line); border-radius: 8px; padding: 5px 12px; font-size: .9375rem; font-weight: 600; animation: run-through 5s calc(var(--n) * .35s) ease-in-out infinite; }
+  @keyframes run-through {
+    0%, 20%, 100% { transform: none; }
+    8% { transform: translateY(-4px); background: color-mix(in srgb, var(--c) 28%, var(--card)); border-color: var(--c); }
+  }
 
   .about { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: clamp(28px, 6vw, 72px); align-items: center; }
-  .about img { border-radius: 20px; width: 100%; }
+  .colourful { background: linear-gradient(110deg, var(--peach), var(--tint) 50%, var(--mint)); }
+  .photo { padding: 8px; border-radius: 26px; background: conic-gradient(from 45deg, var(--red), var(--orange), var(--teal), var(--blue), var(--violet), var(--pink), var(--red)); }
+  .photo img { border-radius: 19px; width: 100%; }
   .about h2 { margin-bottom: 20px; }
-  .about p { max-width: 36em; margin-bottom: 14px; font-size: 1.125rem; }
+  .about dl { margin: 0; display: grid; gap: 14px; }
+  .about dl div { background: color-mix(in srgb, var(--c) 20%, var(--card)); border-radius: 14px; padding: 16px 20px; }
+  .about dt { font: 700 1.125rem var(--display); }
+  .about dd { margin: 2px 0 0; }
 
   .contact { background: #1f2a44; color: #fff; padding-block: clamp(56px, 8vw, 96px); }
   :global([data-theme='dark']) .contact { background: #0d1326; }
@@ -208,6 +219,6 @@ const colors = ['violet', 'pink', 'orange', 'teal', 'blue', 'red', 'violet'];
     .tools div { grid-template-columns: minmax(0, 1fr); }
     .tools dd { padding-left: 26px; }
     .about { grid-template-columns: minmax(0, 1fr); }
-    .about img { max-width: 280px; }
+    .photo { max-width: 296px; }
   }
 </style>

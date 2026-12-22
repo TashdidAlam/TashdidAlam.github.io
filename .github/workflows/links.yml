@@ -1,6 +1,5 @@
 name: Weekly link check
 
-# A failed run sends GitHub's usual "workflow failed" email.
 on:
   schedule:
     - cron: '0 4 * * 0'
@@ -22,6 +21,5 @@ jobs:
       - run: npm run build
       - uses: lycheeverse/lychee-action@v2
         with:
-          # LinkedIn and Facebook block automatic checks: open those two by hand.
           args: --exclude linkedin.com --exclude facebook.com --max-retries 3 --root-dir ${{ github.workspace }}/dist "dist/**/*.html"
           fail: true

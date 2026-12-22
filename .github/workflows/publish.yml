@@ -34,7 +34,6 @@ jobs:
           fail: true
       - name: Lighthouse
         run: npx --yes @lhci/cli@0.18.0 autorun
-      # The files that passed the checks are the files that get published.
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:

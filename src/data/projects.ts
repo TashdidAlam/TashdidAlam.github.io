@@ -1,4 +1,3 @@
-// diagram: 'hub-spoke' | 'gitops' | 'tasks' picks the drawing in src/components/Diagram.astro
 export const projects = [
   {
     title: 'Azure hub-spoke secure workload',
