@@ -4,7 +4,7 @@ export const projects = [
     text: 'A private Azure platform in modular Bicep. App Service, Azure SQL, Data Factory and Databricks sit behind Private Endpoints, and the hub holds Bastion, Firewall and private DNS. An Azure DevOps pipeline lints the code, previews changes with What-If, and deploys to dev, staging and production.',
     note: 'Tested live in Azure, then torn down to keep the bill happy.',
     tools: ['Bicep', 'Azure DevOps', 'Private Endpoints', 'Azure Policy', 'PowerShell'],
-    url: 'https://github.com/TashdidAlam/azure-hub-spoke-bicep',
+    url: 'https://github.com/TashdidAlam/azure-hub-spoke-bicep/tree/main/azure-secure-workload',
     diagram: 'hub-spoke',
   },
   {

@@ -123,6 +123,7 @@ const colors = ['violet', 'pink', 'orange', 'teal', 'blue', 'red', 'violet'];
     <section class="contact" id="contact">
       <div class="wrap">
         <h2>Got a cloud problem or a DevOps idea?</h2>
+        <p class="open">{profile.availability}</p>
         <p class="mail"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
         <ul>{links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}</ul>
       </div>
@@ -202,6 +203,7 @@ const colors = ['violet', 'pink', 'orange', 'teal', 'blue', 'red', 'violet'];
   .contact { background: #1f2a44; color: #fff; padding-block: clamp(56px, 8vw, 96px); }
   :global([data-theme='dark']) .contact { background: #0d1326; }
   .contact a { color: #fff; }
+  .contact .open { font-size: 1.1875rem; margin-top: 12px; }
   .contact .mail { font: 700 clamp(1.25rem, 4vw, 2rem) var(--display); margin: 18px 0 30px; overflow-wrap: anywhere; }
   .contact .mail a { text-decoration-color: var(--orange); text-decoration-thickness: 3px; text-underline-offset: 6px; }
   .contact ul { display: flex; flex-wrap: wrap; gap: 10px 28px; font-weight: 600; }

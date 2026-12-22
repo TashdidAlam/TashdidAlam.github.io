@@ -8,12 +8,13 @@ export const profile = {
     "Azure Automation Engineer at BRAC IT. By morning I automate Azure and keep CI/CD pipelines flowing. By night I study AI, cloud and microservices, because my pipelines sleep but I don't.",
   description:
     'Tashdid Alam is an Azure Automation Engineer in Dhaka with 4+ years in cloud and DevOps, 7 certifications, and projects in Bicep, GitOps and Kubernetes.',
+  availability: 'Open to remote roles, and happy to talk about cloud and DevOps solutions.',
   email: 'tashdidnazib@gmail.com',
   about: [
     {
       label: 'Now',
       color: 'violet',
-      text: 'I automate Azure with Bicep, Python and Azure DevOps pipelines, and keep Data Factory, Databricks and Data Lake environments happy.',
+      text: 'I automate Azure with Bicep, Python and Azure DevOps pipelines, and keep Data Factory, Databricks and Data Lake environments happy. I also cut client cloud costs by 10-15%.',
     },
     {
       label: 'Before',
@@ -31,7 +32,7 @@ export const profile = {
 export const numbers = [
   { value: '4+ years', label: 'in cloud and DevOps' },
   { value: '7', label: 'active certifications' },
-  { value: '20-30%', label: 'client cloud costs cut' },
+  { value: '20-30%', label: 'client cloud costs cut at BJIT' },
   { value: '5+', label: 'enterprise client projects' },
 ];
 
