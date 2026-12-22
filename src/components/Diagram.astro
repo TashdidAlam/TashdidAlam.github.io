@@ -1,0 +1,59 @@
+---
+interface Props { kind: string }
+const { kind } = Astro.props;
+const envs = ['dev', 'staging', 'production'];
+const colors = ['red', 'orange', 'teal', 'blue', 'violet', 'pink'];
+---
+
+{kind === 'hub-spoke' && (
+  <div class="hs" role="img" aria-label="An Azure DevOps pipeline deploys Bicep code to a hub network and a spoke network. The two networks are peered, and the spoke's services sit behind Private Endpoints.">
+    <p class="box pipe">Azure DevOps pipeline</p>
+    <span class="link down"></span><span class="link down two"></span>
+    <div class="net hub"><b>Hub</b><p class="box">Bastion</p><p class="box">Firewall</p><p class="box">Private DNS</p></div>
+    <span class="link across"></span>
+    <div class="net spoke"><b>Spoke</b><small>behind Private Endpoints</small><p class="box">App Service</p><p class="box">Azure SQL</p><p class="box">Data Factory</p><p class="box">Databricks</p></div>
+  </div>
+)}
+
+{kind === 'gitops' && (
+  <div class="go" role="img" aria-label="Argo CD reads the Helm chart from Git and syncs dev, staging and production.">
+    <p class="box git">Git repo<br /><small>Helm chart</small></p>
+    <span class="link across"></span>
+    <p class="box argo">Argo CD</p>
+    <span class="link across"></span>
+    <div class="envs">{envs.map((e) => <p class="box"><i></i>{e}</p>)}</div>
+  </div>
+)}
+
+{kind === 'tasks' && (
+  <div class="dots" role="img" aria-label="150 dots, one for each solved task">
+    {Array.from({ length: 150 }, (_, i) => <i style={`background:var(--${colors[(i + Math.floor(i / 25)) % 6]})`} />)}
+  </div>
+)}
+
+<style>
+  p { margin: 0; }
+  .box { background: var(--card); border: 1.5px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: .875rem; font-weight: 600; line-height: 1.3; text-align: center; }
+  small { font-size: .8125rem; font-weight: 500; color: var(--muted); }
+  .link { --c: var(--muted); background: repeating-linear-gradient(90deg, var(--c) 0 8px, transparent 8px 17px); background-size: 200% 100%; height: 2.5px; align-self: center; animation: flow 1.4s linear infinite; }
+  .link.down { width: 2.5px; height: 28px; justify-self: center; background: repeating-linear-gradient(180deg, var(--c) 0 8px, transparent 8px 17px); background-size: 100% 200%; animation-name: flow-down; }
+  @keyframes flow { from { background-position-x: -17px; } to { background-position-x: 0; } }
+  @keyframes flow-down { from { background-position-y: -17px; } to { background-position-y: 0; } }
+
+  .hs { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1.15fr); }
+  .pipe { grid-column: 1 / -1; border-color: var(--violet); border-width: 2.5px; }
+  .down { grid-column: 1; } .down.two { grid-column: 3; }
+  .net { border: 2.5px solid var(--orange); border-radius: 12px; padding: 12px; display: grid; gap: 7px; align-content: start; background: var(--bg); }
+  .net b { font-family: var(--display); }
+  .net small { margin-top: -7px; }
+  .spoke { border-color: var(--blue); }
+
+  .go { display: grid; grid-template-columns: auto minmax(20px, 1fr) auto minmax(20px, 1fr) auto; align-items: center; }
+  .git { border: 2.5px solid var(--red); } .argo { border: 2.5px solid var(--orange); }
+  .envs { display: grid; gap: 8px; }
+  .envs .box { display: flex; align-items: center; gap: 7px; }
+  .envs i { width: 10px; height: 10px; border-radius: 50%; background: var(--teal); }
+
+  .dots { display: grid; grid-template-columns: repeat(25, 1fr); gap: clamp(3px, .6vw, 6px); }
+  .dots i { aspect-ratio: 1; border-radius: 50%; }
+</style>

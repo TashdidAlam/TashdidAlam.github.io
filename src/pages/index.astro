@@ -1,0 +1,213 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Loop from '../components/Loop.astro';
+import Diagram from '../components/Diagram.astro';
+import photo from '../assets/tashdid.jpg';
+import { profile, numbers, links } from '../data/profile';
+import { projects } from '../data/projects';
+import { journey } from '../data/journey';
+import { certifications, learning } from '../data/certifications';
+import { toolbox } from '../data/toolbox';
+
+const badges = import.meta.glob<{ default: ImageMetadata }>('../assets/certs/*', { eager: true });
+const badge = (file: string) => badges[`../assets/certs/${file}`].default;
+const colors = ['violet', 'pink', 'orange', 'teal', 'blue', 'red', 'violet'];
+---
+
+<Base title={`${profile.name} | ${profile.role}`}>
+  <Header />
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>{profile.headline}</h1>
+          <p class="lead muted">{profile.intro}</p>
+          <p class="actions"><a class="btn" href="#projects">See my projects</a><a class="btn ghost" href="#contact">Get in touch</a></p>
+        </div>
+        <Loop />
+      </div>
+    </section>
+
+    <section class="numbers" aria-label="In numbers">
+      <ul class="wrap">{numbers.map((n) => <li><strong>{n.value}</strong><span class="muted">{n.label}</span></li>)}</ul>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="wrap">
+        <h2>Projects</h2>
+        <div class="projects">
+          {projects.map((p) => (
+            <article>
+              <div class="art"><Diagram kind={p.diagram} /></div>
+              <div class="words">
+                <h3>{p.title}</h3>
+                <p class="muted">{p.text}</p>
+                {p.note && <p class="note">{p.note}</p>}
+                <ul class="tags">{p.tools.map((t) => <li>{t}</li>)}</ul>
+                <p class="more"><a href={p.url} aria-label={`View on GitHub: ${p.title}`}>View on GitHub</a></p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section tinted" id="journey">
+      <div class="wrap">
+        <h2>My journey</h2>
+        <ol class="journey">
+          {journey.map((j, i) => (
+            <li style={`--c:var(--${colors[i % colors.length]})`}>
+              <p class="period muted">{j.period}</p>
+              <div>
+                <h3>{j.role}</h3>
+                <p class="company">{j.company}</p>
+                {j.text && <p class="muted">{j.text}</p>}
+                {j.awards && <ul class="awards" aria-label="Awards">{j.awards.map((a) => <li>{a}</li>)}</ul>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="certifications">
+      <div class="wrap">
+        <h2>Certifications</h2>
+        <ul class="certs">
+          {certifications.map((c) => (
+            <li>
+              <Image src={badge(c.badge)} alt="" width={96} height={96} densities={[1, 2]} />
+              <div>
+                <h3>{c.name}</h3>
+                <p class="muted">{c.issuer}</p>
+                <a href={c.url} aria-label={`Verify ${c.name}`}>Verify</a>
+              </div>
+            </li>
+          ))}
+          <li class="learning">
+            <div>
+              <h3>Studying now</h3>
+              <ul>{learning.map((l) => <li>{l}</li>)}</ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section tinted" id="toolbox">
+      <div class="wrap">
+        <h2>Toolbox</h2>
+        <dl class="tools">
+          {toolbox.map((t, i) => (
+            <div style={`--c:var(--${colors[i % colors.length]})`}><dt>{t.group}</dt><dd>{t.tools.join(', ')}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about">
+        <Image src={photo} alt="Tashdid Alam in a navy suit and glasses, smiling" widths={[320, 480, 760]} sizes="(max-width: 760px) 280px, 360px" />
+        <div>
+          <h2>About me</h2>
+          {profile.about.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <h2>Got a cloud problem or a DevOps idea?</h2>
+        <p class="mail"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+        <ul>{links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}</ul>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap muted"><p>Built with Astro and published by GitHub Actions. <a href="https://github.com/TashdidAlam/TashdidAlam.github.io">See the code</a></p></footer>
+</Base>
+
+<style>
+  .hero { background: linear-gradient(120deg, var(--bg) 20%, var(--tint)); padding-block: clamp(36px, 6vw, 84px); }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .lead { font-size: 1.1875rem; margin: 20px 0 28px; max-width: 34em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .numbers { border-block: 1px solid var(--line); }
+  .numbers ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding-block: 26px; }
+  .numbers strong { display: block; font: 750 2rem/1.15 var(--display); letter-spacing: -.02em; }
+
+  .tinted { background: var(--tint); }
+
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  article { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  article .art { background: var(--tint); padding: clamp(18px, 3vw, 32px); display: grid; align-items: center; min-height: 240px; }
+  article .words { padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 14px; flex: 1; }
+  article:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+  article:first-child .words { justify-content: center; order: -1; }
+  article:not(:first-child) .more { margin-top: auto; }
+  .note { font-weight: 600; }
+  .more a { font-weight: 700; }
+
+  .journey { position: relative; }
+  .journey > li { position: relative; display: grid; grid-template-columns: 170px minmax(0, 1fr); column-gap: 88px; padding-bottom: 44px; }
+  .journey > li:last-child { padding-bottom: 0; }
+  .journey > li::before { content: ''; position: absolute; left: 204px; top: 14px; bottom: -14px; width: 20px; background: repeating-linear-gradient(var(--muted) 0 8px, var(--road) 8px 17px) center / 2.5px 100% no-repeat, var(--road); }
+  .journey > li:last-child::before { display: none; }
+  .journey > li::after { content: ''; position: absolute; left: 199px; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--c); border: 4px solid var(--tint); }
+  .period { text-align: right; font-weight: 600; font-size: .9375rem; padding-top: 3px; }
+  .company { font-weight: 600; margin: 4px 0 6px; }
+  .journey .muted { max-width: 38em; }
+  .awards { margin-top: 14px; display: grid; gap: 6px; font-weight: 600; }
+  .awards li { padding-left: 26px; position: relative; }
+  .awards li::before { content: ''; position: absolute; left: 2px; top: .42em; width: 13px; height: 13px; background: var(--orange); clip-path: polygon(50% 0, 63% 35%, 100% 38%, 71% 61%, 81% 98%, 50% 77%, 19% 98%, 29% 61%, 0 38%, 37% 35%); }
+
+  .certs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 32px 28px; }
+  .certs > li { display: flex; gap: 18px; align-items: center; }
+  .certs img { width: 96px; height: 96px; object-fit: contain; flex: none; }
+  .certs h3 { font-size: 1.125rem; }
+  .certs a { font-weight: 700; }
+  .certs > .learning { grid-column: span 2; border: 2px dashed var(--muted); border-radius: 14px; padding: 18px 22px; }
+  .learning ul { margin-top: 6px; }
+
+  .tools { margin: 0; }
+  .tools div { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 4px 24px; padding: 15px 0; border-top: 1px solid var(--line); }
+  .tools div:last-child { border-bottom: 1px solid var(--line); }
+  .tools dt { font: 700 1.125rem var(--display); display: flex; align-items: center; gap: 12px; }
+  .tools dt::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--c); flex: none; }
+  .tools dd { margin: 0; }
+
+  .about { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: clamp(28px, 6vw, 72px); align-items: center; }
+  .about img { border-radius: 20px; width: 100%; }
+  .about h2 { margin-bottom: 20px; }
+  .about p { max-width: 36em; margin-bottom: 14px; font-size: 1.125rem; }
+
+  .contact { background: #1f2a44; color: #fff; padding-block: clamp(56px, 8vw, 96px); }
+  :global([data-theme='dark']) .contact { background: #0d1326; }
+  .contact a { color: #fff; }
+  .contact .mail { font: 700 clamp(1.25rem, 4vw, 2rem) var(--display); margin: 18px 0 30px; overflow-wrap: anywhere; }
+  .contact .mail a { text-decoration-color: var(--orange); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  .contact ul { display: flex; flex-wrap: wrap; gap: 10px 28px; font-weight: 600; }
+  .contact li a { display: inline-block; padding: 6px 0; }
+  footer { padding-block: 26px; font-size: .9375rem; }
+
+  @media (max-width: 860px) {
+    .hero .wrap, .projects, article:first-child { grid-template-columns: minmax(0, 1fr); }
+    article:first-child .words { order: 0; }
+    .numbers ul { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 760px) {
+    article .art { min-height: 0; }
+    .journey > li { grid-template-columns: minmax(0, 1fr); padding-left: 50px; padding-bottom: 36px; }
+    .journey > li::before { left: 5px; } .journey > li::after { left: 0; }
+    .period { text-align: left; }
+    .certs > .learning { grid-column: auto; }
+    .tools div { grid-template-columns: minmax(0, 1fr); }
+    .tools dd { padding-left: 26px; }
+    .about { grid-template-columns: minmax(0, 1fr); }
+    .about img { max-width: 280px; }
+  }
+</style>

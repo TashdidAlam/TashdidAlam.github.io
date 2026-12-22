@@ -1,0 +1,64 @@
+---
+// The DevOps loop. Stages sit exactly on the path, in the order the dot visits them.
+type P = [number, number];
+const SECONDS = 16;
+const curves: [P, P, P, P][] = [
+  [[280, 150], [340, 50], [500, 50], [500, 150]],
+  [[500, 150], [500, 250], [340, 250], [280, 150]],
+  [[280, 150], [220, 50], [60, 50], [60, 150]],
+  [[60, 150], [60, 250], [220, 250], [280, 150]],
+];
+const d = 'M280 150 C340 50 500 50 500 150 S340 250 280 150 S60 50 60 150 S220 250 280 150';
+
+const at = ([a, b, c, e]: [P, P, P, P], t: number): P =>
+  [0, 1].map((i) => (1 - t) ** 3 * a[i] + 3 * (1 - t) ** 2 * t * b[i] + 3 * (1 - t) * t * t * c[i] + t ** 3 * e[i]) as P;
+
+const points: { p: P; len: number }[] = [{ p: [280, 150], len: 0 }];
+for (const c of curves)
+  for (let i = 1; i <= 100; i++) {
+    const p = at(c, i / 100);
+    const last = points[points.length - 1];
+    points.push({ p, len: last.len + Math.hypot(p[0] - last.p[0], p[1] - last.p[1]) });
+  }
+const total = points[points.length - 1].len;
+const place = (f: number) => points.find((x) => x.len >= f * total)!.p.map((n) => Math.round(n * 10) / 10);
+
+const stages = [
+  { name: 'Release', f: 0.085, color: 'violet' },
+  { name: 'Deploy', f: 0.185, color: 'pink' },
+  { name: 'Operate', f: 0.315, color: 'orange' },
+  { name: 'Monitor', f: 0.415, color: 'teal' },
+  { name: 'Plan', f: 0.585, color: 'orange' },
+  { name: 'Code', f: 0.685, color: 'red' },
+  { name: 'Build', f: 0.815, color: 'teal' },
+  { name: 'Test', f: 0.915, color: 'blue' },
+].map((s) => {
+  const [x, y] = place(s.f);
+  return { ...s, x, y, ty: y < 150 ? y - 28 : y + 40, delay: `${(s.f * SECONDS - 0.35).toFixed(2)}s` };
+});
+---
+
+<svg class="loop" viewBox="24 22 512 256" role="img" aria-label="The DevOps loop: plan, code, build, test, release, deploy, operate, monitor">
+  <path class="road" d={d} />
+  <path class="dash" d={d} />
+  {stages.map((s) => (
+    <g>
+      <circle class="stop" cx={s.x} cy={s.y} r="16" style={`fill:var(--${s.color});animation-delay:${s.delay}`} />
+      <text x={s.x} y={s.ty}>{s.name}</text>
+    </g>
+  ))}
+  <circle class="runner" r="9" style={`offset-path:path("${d}")`} />
+</svg>
+
+<style define:vars={{ time: `${SECONDS}s` }}>
+  .loop { display: block; width: 100%; height: auto; }
+  .road { fill: none; stroke: var(--road); stroke-width: 30; }
+  .dash { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 8 9; animation: dash 1.4s linear infinite; }
+  .stop { stroke: var(--bg); stroke-width: 5; transform-box: fill-box; transform-origin: center; animation: hop var(--time) ease-out infinite; }
+  .runner { fill: var(--ink); animation: run var(--time) linear infinite; }
+  text { font: 700 16px var(--body); fill: var(--ink); text-anchor: middle; }
+  @media (max-width: 560px) { text { font-size: 20px; } }
+  @keyframes dash { to { stroke-dashoffset: -17; } }
+  @keyframes run { to { offset-distance: 100%; } }
+  @keyframes hop { 0%, 6%, 100% { transform: scale(1); } 2% { transform: scale(1.3); } }
+</style>
