@@ -35,7 +35,9 @@ const items = [
   .wide { display: flex; gap: 26px; }
   button { height: 44px; padding: 0 12px; display: flex; align-items: center; gap: 8px; font: 600 1rem var(--body); background: none; border: 0; border-radius: 10px; color: var(--ink); cursor: pointer; }
   button:hover, summary:hover { background: var(--tint); }
-  .label { white-space: nowrap; }
+  .label { display: grid; white-space: nowrap; }
+  .label span { display: block; grid-area: 1 / 1; }
+  :global([data-theme='light']) .label .night, :global([data-theme='dark']) .label .day { visibility: hidden; }
   .moon { display: block; } .sun { display: none; }
   :global([data-theme='dark']) .moon { display: none; }
   :global([data-theme='dark']) .sun { display: block; }
@@ -65,9 +67,7 @@ const items = [
   };
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('[data-shift]').forEach((b) =>
-    b.addEventListener('click', async () => {
-      const font = root.dataset.theme === 'dark' ? 'Recursive Day' : 'Recursive Night';
-      await Promise.race([document.fonts.load(`800 1em '${font}'`), new Promise((r) => setTimeout(r, 600))]).catch(() => {});
+    b.addEventListener('click', () => {
       if (document.startViewTransition && !calm.matches) document.startViewTransition(change);
       else change();
     }),

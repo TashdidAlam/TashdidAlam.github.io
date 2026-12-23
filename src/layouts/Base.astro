@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
-import day from '@fontsource-variable/recursive/files/recursive-latin-casl-normal.woff2?url';
-import night from '@fontsource-variable/recursive/files/recursive-latin-mono-normal.woff2?url';
+import display from '@fontsource-variable/recursive/files/recursive-latin-casl-normal.woff2?url';
 import body from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
 import { profile, links } from '../data/profile';
 
@@ -33,6 +32,7 @@ const person = {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preload" href={body} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#fffaf3" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -44,15 +44,13 @@ const person = {
     <meta property="og:image:alt" content="Tashdid Alam, Azure Automation Engineer, next to a colourful DevOps loop" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
-    <script is:inline define:vars={{ day, night }}>
+    <script is:inline>
       (() => {
         let t = null;
         try { t = localStorage.getItem('theme'); } catch {}
         const dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
         document.querySelector('meta[name=theme-color]').content = dark ? '#141b30' : '#fffaf3';
-        const font = Object.assign(document.createElement('link'), { rel: 'preload', as: 'font', type: 'font/woff2', crossOrigin: '', href: dark ? night : day });
-        document.head.append(font);
       })();
     </script>
   </head>

@@ -31,8 +31,8 @@ const badge = (file: string) => badges[`../assets/certs/${file}`].default;
             <Image class="night" src={nightFace} alt="Tashdid Alam in glasses, in warm evening light" width={88} height={88} densities={[1, 2]} loading="eager" />
             <p><span>Open to collaboration</span><span class="muted">Dhaka<span id="clock"></span></span></p>
           </div>
-          <h1><span class="day">{profile.day.headline}</span><span class="night">{profile.night.headline}</span></h1>
-          <p class="lead muted"><span class="day">{profile.day.intro}</span><span class="night">{profile.night.intro}</span></p>
+          <h1>{profile.headline}</h1>
+          <p class="lead muted">{profile.intro}</p>
           <p class="actions"><a class="btn" href="#projects">See my projects</a><a class="btn ghost" href="#contact">Get in touch</a></p>
         </div>
         <Loop interactive />

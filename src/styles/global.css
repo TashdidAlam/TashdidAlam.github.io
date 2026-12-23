@@ -1,11 +1,10 @@
 @import '@fontsource-variable/figtree/wght.css';
 
-@font-face { font-family: 'Recursive Day'; font-weight: 300 1000; font-display: swap; src: url('../../node_modules/@fontsource-variable/recursive/files/recursive-latin-casl-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Recursive Night'; font-weight: 300 1000; font-display: swap; src: url('../../node_modules/@fontsource-variable/recursive/files/recursive-latin-mono-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Recursive'; font-weight: 300 1000; font-display: swap; src: url('../../node_modules/@fontsource-variable/recursive/files/recursive-latin-casl-normal.woff2') format('woff2'); }
 
 :root {
   --smooth: cubic-bezier(.22, .8, .3, 1);
-  --display: 'Recursive Day', 'Segoe UI', system-ui, sans-serif;
+  --display: 'Recursive', 'Segoe UI', system-ui, sans-serif;
   --body: 'Figtree Variable', 'Segoe UI', system-ui, sans-serif;
   --red: #ff5d5d; --orange: #ff9f1c; --teal: #2ec4b6; --blue: #3a86ff; --violet: #8338ec; --pink: #ff4d9d; --gold: #ffcf33; --green: #4fb35a;
   --plan: var(--orange); --code: var(--red); --build: var(--gold); --test: var(--blue); --release: var(--violet); --deploy: var(--pink); --operate: var(--green); --monitor: var(--teal);
@@ -14,7 +13,6 @@
   color-scheme: light;
 }
 :root[data-theme='dark'] {
-  --display: 'Recursive Night', Consolas, ui-monospace, monospace;
   --bg: #141b30; --tint: #1b2443; --card: #1d2742; --ink: #f1f3fb; --muted: #b6bfd8;
   --line: #36426b; --road: #303c66; --violet: #a06bff; --action: #c3a4ff; --on-action: #1b1036; --link: #cdb4ff; --chip: #303c66; --peach: #2e2438; --mint: #15343f;
   color-scheme: dark;
@@ -26,8 +24,6 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/
 h1, h2, h3 { font-family: var(--display); line-height: 1.12; margin: 0; text-wrap: balance; }
 h1 { font-size: clamp(2.4rem, 5.4vw, 4rem); font-weight: 800; letter-spacing: -.025em; }
 h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); font-weight: 750; letter-spacing: -.02em; }
-[data-theme='dark'] :is(h1, h2, h3) { letter-spacing: -.045em; }
-[data-theme='dark'] h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); }
 h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -.01em; }
 p { margin: 0; text-wrap: pretty; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
