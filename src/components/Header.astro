@@ -1,9 +1,9 @@
 ---
 const items = [
   ['Projects', '/#projects'],
+  ['About', '/#about'],
   ['Journey', '/#journey'],
   ['Certifications', '/#certifications'],
-  ['About', '/#about'],
   ['Contact', '/#contact'],
 ];
 ---
@@ -12,11 +12,12 @@ const items = [
   <div class="wrap bar">
     <a class="name" href="/">Tashdid Alam</a>
     <nav class="wide" aria-label="Main">{items.map(([t, h]) => <a href={h}>{t}</a>)}</nav>
-    <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false">
+    <button data-shift type="button">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <g class="sun"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></g>
         <path class="moon" d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z" />
       </svg>
+      <span class="label"><span class="day">Night shift</span><span class="night">Day shift</span></span>
     </button>
     <details class="small">
       <summary>Menu</summary>
@@ -26,40 +27,51 @@ const items = [
 </header>
 
 <style>
-  header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+  header { view-transition-name: header; position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
   .bar { display: flex; align-items: center; gap: 28px; min-height: 64px; position: relative; }
   a { color: var(--ink); text-decoration: none; font-weight: 600; }
   a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-  .name { font: 800 1.25rem var(--display); margin-right: auto; }
+  .name { white-space: nowrap; font: 800 1.25rem var(--display); margin-right: auto; }
   .wide { display: flex; gap: 26px; }
-  button { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; border-radius: 10px; color: var(--ink); cursor: pointer; }
+  button { height: 44px; padding: 0 12px; display: flex; align-items: center; gap: 8px; font: 600 1rem var(--body); background: none; border: 0; border-radius: 10px; color: var(--ink); cursor: pointer; }
   button:hover, summary:hover { background: var(--tint); }
+  .label { white-space: nowrap; }
   .moon { display: block; } .sun { display: none; }
   :global([data-theme='dark']) .moon { display: none; }
   :global([data-theme='dark']) .sun { display: block; }
   .small { display: none; }
+  button, summary { transition: background .25s; }
+  .small[open] nav { animation: drop .3s var(--smooth); }
+  @keyframes drop { from { opacity: 0; transform: translateY(-10px); } }
   summary { list-style: none; cursor: pointer; font-weight: 600; padding: 9px 12px; border-radius: 10px; }
   summary::-webkit-details-marker { display: none; }
   .small nav { position: absolute; inset: 100% -20px auto; display: grid; background: var(--bg); border-block: 1px solid var(--line); padding: 8px 20px 16px; }
   .small nav a { padding: 12px 0; font-size: 1.125rem; }
-  @media (max-width: 760px) { .wide { display: none; } .small { display: block; } .bar { gap: 8px; } }
+  @media (max-width: 900px) { .wide { display: none; } .small { display: block; } .bar { gap: 2px; } button { padding: 0 8px; gap: 6px; font-size: .9375rem; } }
+  @media (max-width: 369px) { .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 </style>
 
 <script>
   const root = document.documentElement;
-  const button = document.querySelector<HTMLButtonElement>('#theme')!;
   const meta = document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!;
   const sync = () => {
-    const dark = root.dataset.theme === 'dark';
-    button.setAttribute('aria-pressed', String(dark));
-    meta.content = dark ? '#141b30' : '#fffaf3';
+    meta.content = root.dataset.theme === 'dark' ? '#141b30' : '#fffaf3';
   };
   sync();
-  button.addEventListener('click', () => {
+  const change = () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('theme', root.dataset.theme); } catch {}
     sync();
-  });
+  };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('[data-shift]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      const font = root.dataset.theme === 'dark' ? 'Recursive Day' : 'Recursive Night';
+      await Promise.race([document.fonts.load(`800 1em '${font}'`), new Promise((r) => setTimeout(r, 600))]).catch(() => {});
+      if (document.startViewTransition && !calm.matches) document.startViewTransition(change);
+      else change();
+    }),
+  );
   const menu = document.querySelector<HTMLDetailsElement>('.small')!;
   menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) menu.open = false; });
   document.addEventListener('keydown', (e) => {
