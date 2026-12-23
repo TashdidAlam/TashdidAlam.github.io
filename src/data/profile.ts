@@ -14,7 +14,7 @@ export const profile = {
   },
   description:
     'Tashdid Alam is an Azure Automation Engineer in Dhaka with 4+ years in cloud and DevOps, 7 certifications, and projects in AWS, Terraform, Bicep, GitOps and Kubernetes.',
-  availability: 'Open to remote roles, and happy to talk about cloud and DevOps solutions.',
+  availability: 'Open to collaboration, and happy to talk about cloud and DevOps solutions.',
   email: 'tashdidnazib@gmail.com',
   about: [
     {
