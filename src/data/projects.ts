@@ -12,7 +12,7 @@ export const projects: { title: string; text: string; note: string; tools: strin
   },
   {
     title: 'Self-healing Kubernetes releases',
-    text: 'A new version of an app first gets a small share of the traffic on a local Kubernetes cluster. Prometheus measures its errors and speed, and Argo Rollouts continues the release or takes it back by itself. That cut the failed requests in the first 10 minutes of a bad release from 12.6% to 0.65%. Five planned failures each have an incident report.',
+    text: 'A new version of an app first gets a small share of the traffic. Prometheus measures its errors and speed. If the numbers are good, Argo Rollouts brings the new version to all users step by step. If not, the old version comes back by itself, and an alert fires.',
     note: '',
     tools: ['Kubernetes', 'Argo CD', 'Argo Rollouts', 'Prometheus', 'Grafana', 'Helm', 'k6'],
     url: 'https://github.com/TashdidAlam/release-guard',
