@@ -124,7 +124,7 @@ const badge = (file: string) => badges[`../assets/certs/${file}`].default;
         <h2>Toolbox</h2>
         <dl class="tools">
           {toolbox.map((t) => (
-            <div style={`--c:var(--${t.stage})`}><dt>{t.group}</dt><dd><ul>{t.tools.map((tool) => <li>{tool}</li>)}</ul></dd></div>
+            <div style={`--c:var(--${t.stage})`}><dt>{t.group}</dt><dd><ul>{t.tools.map((tool, n) => <li style={`--n:${n}`}>{tool}</li>)}</ul></dd></div>
           ))}
         </dl>
       </div>
@@ -207,6 +207,8 @@ const badge = (file: string) => badges[`../assets/certs/${file}`].default;
   .tools:has(> div:hover) > div:not(:hover) > * { opacity: .45; transition: opacity .35s ease-in-out .05s; }
   .tools div:hover li { border-color: var(--c); transition-duration: .3s; }
   .tools div li:hover { background-color: var(--c); color: #10182c; transition-duration: .18s; }
+  .tools .wave li { animation: wave .9s calc(var(--n) * .11s + var(--row) * .16s) ease-in-out; }
+  @keyframes wave { 45% { transform: translateY(-7px); background-color: color-mix(in srgb, var(--c) 38%, var(--card)); border-color: var(--c); } }
 
   .about { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: clamp(28px, 6vw, 72px); align-items: center; }
   .colourful { background: linear-gradient(110deg, var(--peach), var(--tint) 50%, var(--mint)); }
@@ -252,4 +254,13 @@ const badge = (file: string) => badges[`../assets/certs/${file}`].default;
   const tick = () => { clock.textContent = `, ${format.format(new Date())}`; };
   tick();
   setInterval(tick, 10_000);
+
+  const once = new IntersectionObserver((entries) => {
+    entries.filter((e) => e.isIntersecting).forEach(({ target }, row) => {
+      once.unobserve(target);
+      (target as HTMLElement).style.setProperty('--row', `${row}`);
+      target.classList.add('wave');
+    });
+  }, { rootMargin: '0px 0px -15%', threshold: 1 });
+  document.querySelectorAll('.tools > div').forEach((row) => once.observe(row));
 </script>
