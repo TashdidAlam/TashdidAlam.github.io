@@ -5,7 +5,7 @@ export const profile = {
   city: 'Dhaka',
   headline: 'I turn cloud setup into code that runs again and again.',
   intro:
-    "Hi, I'm Tashdid, Azure Automation Engineer at BRAC IT by day. By night I study for the AWS Solutions Architect Professional and CKA exams. My latest build is a Kubernetes setup that rolls back its own bad releases.",
+    "Hi, I'm Tashdid, Azure Automation Engineer at BRAC IT. I automate tasks and keep CI/CD pipelines flowing. I also build secure release pipelines on Azure, AWS and Kubernetes, and look for ways to cut cloud costs.",
   description:
     'Tashdid Alam is an Azure Automation Engineer in Dhaka with 4+ years in cloud and DevOps, 7 certifications, and projects in AWS, Terraform, Bicep, GitOps and Kubernetes.',
   availability: 'Open to collaboration, and happy to talk about cloud and DevOps solutions.',
