@@ -3,27 +3,30 @@ export const profile = {
   role: 'Azure Automation Engineer',
   company: 'BRAC IT',
   city: 'Dhaka',
-  headline: 'I turn cloud setup into code that runs again and again.',
-  intro:
-    "Azure Automation Engineer at BRAC IT. By morning I automate Azure and keep CI/CD pipelines flowing. By night I study AI, cloud and microservices, because my pipelines sleep but I don't.",
+  day: {
+    headline: 'I turn cloud setup into code that runs again and again.',
+    intro: "Hi, I'm Tashdid, Azure Automation Engineer at BRAC IT. By day I automate Azure and keep CI/CD pipelines flowing.",
+  },
+  night: {
+    headline: "My pipelines sleep. I don't.",
+    intro:
+      "Hi, I'm Tashdid, Azure Automation Engineer at BRAC IT by day. By night I study for the AWS Solutions Architect Professional and CKA exams, and build a Kubernetes setup that rolls back its own bad releases.",
+  },
   description:
     'Tashdid Alam is an Azure Automation Engineer in Dhaka with 4+ years in cloud and DevOps, 7 certifications, and projects in AWS, Terraform, Bicep, GitOps and Kubernetes.',
   availability: 'Open to remote roles, and happy to talk about cloud and DevOps solutions.',
   email: 'tashdidnazib@gmail.com',
   about: [
     {
-      label: 'Now',
-      color: 'violet',
-      text: 'I automate Azure with Bicep, Python and Azure DevOps pipelines, and keep Data Factory, Databricks and Data Lake environments happy. I also cut client cloud costs by 10-15%.',
+      label: 'How I got here',
+      text: 'I studied electronics, then watched over a network, then hunted bugs as a tester. After that came DevOps, so I have stood at most stops of the loop.',
     },
     {
-      label: 'Before',
-      color: 'teal',
-      text: 'I led a team of infrastructure engineers at BJIT, where we cut client cloud costs by 20-30%.',
+      label: 'How I work',
+      text: 'I break things on purpose. Some of my pull requests exist only to be blocked, to prove that the checks work.',
     },
     {
       label: 'Fun fact',
-      color: 'orange',
       text: "I don't always write documentation, but when I do, I make it more mysterious than a Dan Brown novel.",
     },
   ],
@@ -32,7 +35,7 @@ export const profile = {
 export const numbers = [
   { value: '4+ years', label: 'in cloud and DevOps' },
   { value: '7', label: 'active certifications' },
-  { value: '20-30%', label: 'client cloud costs cut at BJIT' },
+  { value: '20-30%', label: 'client cloud costs cut' },
   { value: '5+', label: 'enterprise client projects' },
 ];
 

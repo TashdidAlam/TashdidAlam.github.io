@@ -1,4 +1,6 @@
-export const projects = [
+import type { Stage } from './stages';
+
+export const projects: { title: string; text: string; note: string; tools: string[]; url: string; diagram: string; stages: Stage[] }[] = [
   {
     title: 'AWS DevSecOps pipeline',
     text: 'A web app goes from pull request to production on AWS through automatic security checks. The image is built once, scanned and signed, then staging and production run that same image. GitHub logs in to AWS without stored keys, and Terraform creates and removes the whole environment.',
@@ -6,6 +8,7 @@ export const projects = [
     tools: ['AWS', 'Terraform', 'GitHub Actions', 'ECS Fargate', 'CodeQL', 'Cosign', 'OWASP ZAP'],
     url: 'https://github.com/TashdidAlam/platform-app',
     diagram: 'devsecops',
+    stages: ['build', 'test', 'release', 'deploy'],
   },
   {
     title: 'AWS cost advisor',
@@ -14,6 +17,7 @@ export const projects = [
     tools: ['Python', 'boto3', 'AWS Cost Explorer', 'pytest', 'GitHub Actions'],
     url: 'https://github.com/TashdidAlam/cost-advisor',
     diagram: 'cost',
+    stages: ['operate'],
   },
   {
     title: 'Azure hub-spoke secure workload',
@@ -22,6 +26,7 @@ export const projects = [
     tools: ['Bicep', 'Azure DevOps', 'Private Endpoints', 'Azure Policy', 'PowerShell'],
     url: 'https://github.com/TashdidAlam/azure-hub-spoke-bicep/tree/main/azure-secure-workload',
     diagram: 'hub-spoke',
+    stages: ['plan', 'code', 'deploy'],
   },
   {
     title: 'SecureFin GitOps',
@@ -30,6 +35,7 @@ export const projects = [
     tools: ['Argo CD', 'Helm', 'AKS', 'GitHub Actions'],
     url: 'https://github.com/TashdidAlam/secureFin-gitops',
     diagram: 'gitops',
+    stages: ['code', 'deploy'],
   },
   {
     title: 'KodeKloud Engineer tasks',
@@ -38,5 +44,6 @@ export const projects = [
     tools: ['Linux', 'Kubernetes', 'Docker', 'Ansible', 'Jenkins', 'Terraform'],
     url: 'https://github.com/TashdidAlam/kodekloud_engineer_tasks',
     diagram: 'tasks',
+    stages: [],
   },
 ];

@@ -1,4 +1,10 @@
 ---
+import { stages as content } from '../data/stages';
+
+interface Props { interactive?: boolean }
+const { interactive = false } = Astro.props;
+const START = 'deploy';
+
 type P = [number, number];
 const SECONDS = 16;
 const curves: [P, P, P, P][] = [
@@ -22,32 +28,74 @@ for (const c of curves)
 const total = points[points.length - 1].len;
 const place = (f: number) => points.find((x) => x.len >= f * total)!.p.map((n) => Math.round(n * 10) / 10);
 
-const stages = [
-  { name: 'Release', f: 0.085, color: 'violet' },
-  { name: 'Deploy', f: 0.185, color: 'pink' },
-  { name: 'Operate', f: 0.315, color: 'orange' },
-  { name: 'Monitor', f: 0.415, color: 'teal' },
-  { name: 'Plan', f: 0.585, color: 'orange' },
-  { name: 'Code', f: 0.685, color: 'red' },
-  { name: 'Build', f: 0.815, color: 'teal' },
-  { name: 'Test', f: 0.915, color: 'blue' },
-].map((s) => {
-  const [x, y] = place(s.f);
-  return { ...s, x, y, ty: y < 150 ? y - 28 : y + 40, delay: `${(s.f * SECONDS - 0.35).toFixed(2)}s` };
+const stops = { plan: 0.585, code: 0.685, build: 0.815, test: 0.915, release: 0.085, deploy: 0.185, operate: 0.315, monitor: 0.415 };
+const stages = content.map((s) => {
+  const f = stops[s.id];
+  const [x, y] = place(f);
+  return {
+    ...s, f, x, y,
+    up: y < 150,
+    ty: y < 150 ? y - 28 : y + 40,
+    left: `${(((x - 24) / 512) * 100).toFixed(2)}%`,
+    top: `${(((y - 22) / 256) * 100).toFixed(2)}%`,
+    delay: `${(f * SECONDS - 0.35).toFixed(2)}s`,
+  };
 });
+const start = stages.find((s) => s.id === START)!;
 ---
 
-<svg class="loop" viewBox="24 22 512 256" role="img" aria-label="The DevOps loop: plan, code, build, test, release, deploy, operate, monitor">
-  <path class="road" d={d} />
-  <path class="dash" d={d} />
-  {stages.map((s) => (
-    <g>
-      <circle class="stop" cx={s.x} cy={s.y} r="16" style={`fill:var(--${s.color});animation-delay:${s.delay}`} />
-      <text x={s.x} y={s.ty}>{s.name}</text>
-    </g>
-  ))}
-  <circle class="runner" r="9" style={`offset-path:path("${d}")`} />
-</svg>
+<div class:list={['box', { interactive }]} data-loop={interactive ? '' : undefined}>
+  <div class="track">
+    <svg
+      class="loop"
+      viewBox="24 22 512 256"
+      role={interactive ? undefined : 'img'}
+      aria-hidden={interactive ? 'true' : undefined}
+      aria-label={interactive ? undefined : 'The DevOps loop: plan, code, build, test, release, deploy, operate, monitor'}
+    >
+      <path class="road" d={d} />
+      <path class="dash" d={d} />
+      {stages.map((s) => (
+        <g>
+          <circle class="stop" data-stop={s.id} cx={s.x} cy={s.y} r="16" style={`fill:var(--${s.id});animation-delay:${s.delay}`} />
+          {!interactive && <text x={s.x} y={s.ty}>{s.name}</text>}
+        </g>
+      ))}
+      <circle class="runner" r="9" style={`offset-path:path("${d} Z");${interactive ? `offset-distance:${start.f * 100}%` : ''}`} />
+    </svg>
+    {interactive && (
+      <div role="tablist" aria-label="The DevOps loop, with the tools I used at each stage">
+        {stages.map((s) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${s.id}`}
+            aria-controls={`panel-${s.id}`}
+            aria-selected={s.id === START ? 'true' : 'false'}
+            tabindex={s.id === START ? 0 : -1}
+            data-f={s.f}
+            class:list={{ up: s.up }}
+            style={`left:${s.left};top:${s.top}`}
+          ><span>{s.name}</span></button>
+        ))}
+      </div>
+    )}
+    {interactive && (
+      <button class="pause" type="button" aria-label="Pause the loop" hidden>
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path class="bars" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" /><path class="play" d="M4 1.5 14 8 4 14.5z" /></svg>
+      </button>
+    )}
+  </div>
+  {interactive && (
+    <div class="panels">
+      {stages.map((s) => (
+        <div role="tabpanel" id={`panel-${s.id}`} aria-labelledby={`tab-${s.id}`} class:list={{ open: s.id === START }}>
+          <ul style={`--c:var(--${s.id})`}>{s.tools.map((t, n) => <li style={`--n:${n}`}>{t}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  )}
+</div>
 
 <style define:vars={{ time: `${SECONDS}s` }}>
   .loop { display: block; width: 100%; height: auto; }
@@ -57,7 +105,119 @@ const stages = [
   .runner { fill: var(--ink); animation: run var(--time) linear infinite; }
   text { font: 700 16px var(--body); fill: var(--ink); text-anchor: middle; }
   @media (max-width: 560px) { text { font-size: 20px; } }
+
+  .interactive { view-transition-name: loop; }
+  .track { position: relative; }
+  .interactive .stop { animation: none; transition: transform .5s var(--smooth); }
+  .interactive .stop.on { transform: scale(1.3); }
+  .interactive .runner { animation: none; }
+  .track button { position: absolute; width: 60px; height: 84px; padding: 0; translate: -50% -26px; display: flex; align-items: flex-end; justify-content: center; background: none; border: 0; color: var(--ink); font: 700 1rem/1.2 var(--body); cursor: pointer; }
+  .track button.up { translate: -50% -58px; align-items: flex-start; }
+  .track button span { padding: 2px 8px; border-radius: 6px; transition: background .3s, color .3s; }
+  .track button:hover span { background: var(--chip); }
+  .track button[aria-selected='true'] span { background: var(--ink); color: var(--bg); }
+  .track .pause { left: 50%; top: 86%; width: 36px; height: 36px; translate: -50% -50%; align-items: center; border-radius: 50%; color: var(--muted); }
+  .track .pause[hidden] { display: none; }
+  .pause:hover { background: var(--chip); }
+  .pause .play, .pause.off .bars { display: none; }
+  .pause.off .play { display: block; }
+  .panels { display: grid; margin-top: 26px; }
+  .panels > div { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; }
+  .panels > .open { visibility: visible; opacity: 1; }
+  .panels ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .panels li { padding: 7px 15px; border: 2px solid var(--c); border-radius: 10px; background: color-mix(in srgb, var(--c) 14%, var(--card)); font-weight: 600; }
+  .panels .open li { animation: arrive .5s calc(.12s + var(--n) * 45ms) var(--smooth) backwards; }
+  @keyframes arrive { from { opacity: 0; transform: translateY(-12px) scale(.94); } }
+  @media (max-width: 560px) { .interactive .track { margin-block: 14px 34px; } .panels ul { gap: 8px; } .panels li { padding: 5px 11px; font-size: .9375rem; } .track button { font-size: .875rem; height: 74px; } .track button.up { translate: -50% -48px; } .track button span { padding-inline: 5px; } }
+
   @keyframes dash { to { stroke-dashoffset: -17; } }
   @keyframes run { to { offset-distance: 100%; } }
   @keyframes hop { 0%, 6%, 100% { transform: scale(1); } 2% { transform: scale(1.3); } }
 </style>
+
+<script>
+  const LAP = 26_000;
+  const READ = 5_000;
+
+  document.querySelectorAll<HTMLElement>('[data-loop]').forEach((box) => {
+    const tabs = [...box.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const pause = box.querySelector<HTMLButtonElement>('.pause')!;
+    const panels = box.querySelector<HTMLElement>('.panels')!;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const name = (tab: Element) => tab.id.slice(4);
+    const place = (tab: HTMLElement) => Number(tab.dataset.f);
+    const route = [...tabs].sort((a, b) => place(a) - place(b));
+    let current = tabs.find((t) => t.ariaSelected === 'true')!;
+
+    const run = box.querySelector('.runner')!.animate({ offsetDistance: ['0%', '100%'] }, { duration: LAP, iterations: Infinity });
+    run.pause();
+    run.currentTime = place(current) * LAP;
+    const now = () => Number(run.currentTime);
+
+    const show = (tab: HTMLButtonElement) => {
+      current = tab;
+      for (const t of tabs) {
+        const on = t === tab;
+        t.ariaSelected = String(on);
+        t.tabIndex = on ? 0 : -1;
+        box.querySelector(`#panel-${name(t)}`)!.classList.toggle('open', on);
+        box.querySelector(`[data-stop=${name(t)}]`)!.classList.toggle('on', on);
+      }
+    };
+
+    let driving = 0;
+    let readUntil = performance.now() + READ / 2;
+    const drive = (tab: HTMLButtonElement) => {
+      cancelAnimationFrame(driving);
+      run.pause();
+      show(tab);
+      const from = now();
+      const ahead = (((place(tab) - from / LAP) % 1) + 1) % 1;
+      const time = calm.matches ? 0 : 450 + ahead * 1600;
+      const start = performance.now();
+      const step = () => {
+        const t = time ? Math.min(1, (performance.now() - start) / time) : 1;
+        run.currentTime = from + ahead * LAP * (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
+        driving = t < 1 ? requestAnimationFrame(step) : 0;
+      };
+      step();
+      readUntil = start + time + READ;
+    };
+
+    let seen = true;
+    let off = false;
+    new IntersectionObserver(([e]) => (seen = e.isIntersecting)).observe(box);
+    setInterval(() => {
+      if (driving) return;
+      const wait = off || !seen || calm.matches || performance.now() < readUntil || panels.matches(':hover') || !!box.querySelector('[role=tab]:focus-visible');
+      if (wait) {
+        if (run.playState === 'running') run.pause();
+        return;
+      }
+      if (run.playState !== 'running') run.play();
+      const at = (now() / LAP) % 1;
+      const reached = route.findLast((t) => place(t) - 0.012 <= at) ?? route.at(-1)!;
+      if (reached !== current) show(reached);
+    }, 80);
+
+    show(current);
+    pause.hidden = calm.matches;
+    pause.addEventListener('click', () => {
+      off = !off;
+      readUntil = 0;
+      pause.classList.toggle('off', off);
+      pause.ariaLabel = off ? 'Play the loop' : 'Pause the loop';
+    });
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => drive(tab));
+      tab.addEventListener('keydown', (e) => {
+        const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        const next = tabs[(to + tabs.length) % tabs.length];
+        drive(next);
+        next.focus();
+      });
+    });
+  });
+</script>

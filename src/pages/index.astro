@@ -6,15 +6,18 @@ import Header from '../components/Header.astro';
 import Loop from '../components/Loop.astro';
 import Diagram from '../components/Diagram.astro';
 import photo from '../assets/tashdid.jpg';
+import face from '../assets/face.jpg';
+import nightPhoto from '../assets/tashdid-night.jpg';
+import nightFace from '../assets/face-night.jpg';
 import { profile, numbers, links } from '../data/profile';
 import { projects } from '../data/projects';
 import { journey } from '../data/journey';
 import { certifications, learning } from '../data/certifications';
 import { toolbox } from '../data/toolbox';
+import { stageName } from '../data/stages';
 
 const badges = import.meta.glob<{ default: ImageMetadata }>('../assets/certs/*', { eager: true });
 const badge = (file: string) => badges[`../assets/certs/${file}`].default;
-const colors = ['violet', 'pink', 'orange', 'teal', 'blue', 'red', 'violet'];
 ---
 
 <Base title={`${profile.name} | ${profile.role}`}>
@@ -23,11 +26,16 @@ const colors = ['violet', 'pink', 'orange', 'teal', 'blue', 'red', 'violet'];
     <section class="hero">
       <div class="wrap">
         <div>
-          <h1>{profile.headline}</h1>
-          <p class="lead muted">{profile.intro}</p>
+          <div class="me">
+            <Image class="day" src={face} alt="Tashdid Alam, smiling, in glasses" width={88} height={88} densities={[1, 2]} loading="eager" />
+            <Image class="night" src={nightFace} alt="Tashdid Alam in glasses, in warm evening light" width={88} height={88} densities={[1, 2]} loading="eager" />
+            <p><span class="day">On the day shift</span><span class="night">On the night shift</span><span class="muted">Dhaka<span id="clock"></span></span></p>
+          </div>
+          <h1><span class="day">{profile.day.headline}</span><span class="night">{profile.night.headline}</span></h1>
+          <p class="lead muted"><span class="day">{profile.day.intro}</span><span class="night">{profile.night.intro}</span></p>
           <p class="actions"><a class="btn" href="#projects">See my projects</a><a class="btn ghost" href="#contact">Get in touch</a></p>
         </div>
-        <Loop />
+        <Loop interactive />
       </div>
     </section>
 
@@ -45,6 +53,7 @@ const colors = ['violet', 'pink', 'orange', 'teal', 'blue', 'red', 'violet'];
               <div class="art"><Diagram kind={p.diagram} /></div>
               <div class="words">
                 <h3>{p.title}</h3>
+                {p.stages.length > 0 && <ul class="stages" aria-label="Stages of the loop">{p.stages.map((s) => <li class="stage" style={`--c:var(--${s})`}>{stageName(s)}</li>)}</ul>}
                 <p class="muted">{p.text}</p>
                 {p.note && <p class="note">{p.note}</p>}
                 <ul class="tags">{p.tools.map((t) => <li>{t}</li>)}</ul>
@@ -56,13 +65,24 @@ const colors = ['violet', 'pink', 'orange', 'teal', 'blue', 'red', 'violet'];
       </div>
     </section>
 
+    <section class="section colourful" id="about">
+      <div class="wrap about">
+        <div class="photo"><Image class="day" src={photo} alt="Tashdid Alam in a navy suit and glasses, smiling" widths={[320, 480, 760]} sizes="(max-width: 760px) 280px, 360px" /><Image class="night" src={nightPhoto} alt="Tashdid Alam leaning on a counter under warm lamps, in a dark jacket and glasses" widths={[320, 480, 760]} sizes="(max-width: 760px) 280px, 360px" /></div>
+        <div>
+          <h2>About me</h2>
+          <dl>{profile.about.map((a) => <div><dt>{a.label}</dt><dd>{a.text}</dd></div>)}</dl>
+        </div>
+      </div>
+    </section>
+
     <section class="section tinted" id="journey">
       <div class="wrap">
         <h2>My journey</h2>
+        <p class="intro muted">Each job started me at a different stop of the loop.</p>
         <ol class="journey">
-          {journey.map((j, i) => (
-            <li style={`--c:var(--${colors[i % colors.length]})`}>
-              <p class="period muted">{j.period}</p>
+          {journey.map((j) => (
+            <li style={`--c:var(--${j.stage})`}>
+              <p class="period muted">{j.period}<b>{stageName(j.stage)}</b></p>
               <div>
                 <h3>{j.role}</h3>
                 <p class="company">{j.company}</p>
@@ -103,20 +123,10 @@ const colors = ['violet', 'pink', 'orange', 'teal', 'blue', 'red', 'violet'];
       <div class="wrap">
         <h2>Toolbox</h2>
         <dl class="tools">
-          {toolbox.map((t, i) => (
-            <div style={`--c:var(--${colors[i % colors.length]})`}><dt>{t.group}</dt><dd><ul>{t.tools.map((tool, n) => <li style={`--n:${n}`}>{tool}</li>)}</ul></dd></div>
+          {toolbox.map((t) => (
+            <div style={`--c:var(--${t.stage})`}><dt>{t.group}</dt><dd><ul>{t.tools.map((tool) => <li>{tool}</li>)}</ul></dd></div>
           ))}
         </dl>
-      </div>
-    </section>
-
-    <section class="section colourful" id="about">
-      <div class="wrap about">
-        <div class="photo"><Image src={photo} alt="Tashdid Alam in a navy suit and glasses, smiling" widths={[320, 480, 760]} sizes="(max-width: 760px) 280px, 360px" /></div>
-        <div>
-          <h2>About me</h2>
-          <dl>{profile.about.map((a) => <div style={`--c:var(--${a.color})`}><dt>{a.label}</dt><dd>{a.text}</dd></div>)}</dl>
-        </div>
       </div>
     </section>
 
@@ -135,6 +145,10 @@ const colors = ['violet', 'pink', 'orange', 'teal', 'blue', 'red', 'violet'];
 <style>
   .hero { background: linear-gradient(120deg, var(--bg) 20%, var(--tint)); padding-block: clamp(36px, 6vw, 84px); }
   .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .me { view-transition-name: me; display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+  .me img { width: 88px; height: 88px; border-radius: 50%; border: 4px solid var(--card); box-shadow: 0 0 0 3px var(--action); }
+  .me p { display: grid; font-weight: 700; line-height: 1.4; }
+  .me .muted { font-weight: 500; }
   .lead { font-size: 1.1875rem; margin: 20px 0 28px; max-width: 34em; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
@@ -144,16 +158,18 @@ const colors = ['violet', 'pink', 'orange', 'teal', 'blue', 'red', 'violet'];
 
   .tinted { background: var(--tint); }
 
-  #projects h2 { margin-bottom: 10px; }
+  #projects h2, #journey h2 { margin-bottom: 10px; }
   .intro { max-width: 38em; margin-bottom: clamp(28px, 4vw, 44px); }
   .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  article { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  article { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; transition: transform .4s var(--smooth), border-color .4s; }
+  article:hover { transform: translateY(-5px); border-color: var(--action); }
   article .art { background: var(--tint); padding: clamp(18px, 3vw, 32px); display: grid; align-items: center; min-height: 240px; }
   article .words { padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 14px; flex: 1; }
   article:first-child, article:last-child:nth-child(even) { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
   article:first-child .words { order: -1; }
   article:first-child .words, article:last-child:nth-child(even) .words { justify-content: center; }
   article:not(:first-child) .more { margin-top: auto; }
+  .stages { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: -6px; }
   .note { font-weight: 600; }
   .more a { font-weight: 700; }
 
@@ -164,6 +180,7 @@ const colors = ['violet', 'pink', 'orange', 'teal', 'blue', 'red', 'violet'];
   .journey > li:last-child::before { display: none; }
   .journey > li::after { content: ''; position: absolute; left: 199px; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--c); border: 4px solid var(--tint); }
   .period { text-align: right; font-weight: 600; font-size: .9375rem; padding-top: 3px; }
+  .period b { display: block; color: var(--ink); }
   .company { font-weight: 600; margin: 4px 0 6px; }
   .journey .muted { max-width: 38em; }
   .awards { margin-top: 14px; display: grid; gap: 6px; font-weight: 600; }
@@ -185,11 +202,11 @@ const colors = ['violet', 'pink', 'orange', 'teal', 'blue', 'red', 'violet'];
   .tools dt::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--c); flex: none; }
   .tools dd { margin: 0; }
   .tools ul { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tools li { background: var(--card); border: 1.5px solid var(--line); border-radius: 8px; padding: 5px 12px; font-size: .9375rem; font-weight: 600; animation: run-through 5s calc(var(--n) * .35s) ease-in-out infinite; }
-  @keyframes run-through {
-    0%, 20%, 100% { transform: none; }
-    8% { transform: translateY(-4px); background: color-mix(in srgb, var(--c) 28%, var(--card)); border-color: var(--c); }
-  }
+  .tools div > * { transition: opacity .45s ease-out; }
+  .tools li { background-color: var(--card); border: 1.5px solid var(--line); border-radius: 8px; padding: 5px 12px; font-size: .9375rem; font-weight: 600; cursor: default; transition: background-color .5s ease-out, border-color .5s ease-out, color .3s ease-out; }
+  .tools:has(> div:hover) > div:not(:hover) > * { opacity: .45; transition: opacity .35s ease-in-out .05s; }
+  .tools div:hover li { border-color: var(--c); transition-duration: .3s; }
+  .tools div li:hover { background-color: var(--c); color: #10182c; transition-duration: .18s; }
 
   .about { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: clamp(28px, 6vw, 72px); align-items: center; }
   .colourful { background: linear-gradient(110deg, var(--peach), var(--tint) 50%, var(--mint)); }
@@ -197,7 +214,7 @@ const colors = ['violet', 'pink', 'orange', 'teal', 'blue', 'red', 'violet'];
   .photo img { border-radius: 19px; width: 100%; }
   .about h2 { margin-bottom: 20px; }
   .about dl { margin: 0; display: grid; gap: 14px; }
-  .about dl div { background: color-mix(in srgb, var(--c) 20%, var(--card)); border-radius: 14px; padding: 16px 20px; }
+  .about dl div { background: var(--card); border-radius: 14px; padding: 16px 20px; }
   .about dt { font: 700 1.125rem var(--display); }
   .about dd { margin: 2px 0 0; }
 
@@ -228,3 +245,11 @@ const colors = ['violet', 'pink', 'orange', 'teal', 'blue', 'red', 'violet'];
     .photo { max-width: 296px; }
   }
 </style>
+
+<script>
+  const clock = document.querySelector('#clock')!;
+  const format = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dhaka', hour: '2-digit', minute: '2-digit' });
+  const tick = () => { clock.textContent = `, ${format.format(new Date())}`; };
+  tick();
+  setInterval(tick, 10_000);
+</script>
