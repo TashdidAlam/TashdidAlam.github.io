@@ -18,6 +18,17 @@ const colors = ['plan', 'code', 'build', 'test', 'release', 'deploy', 'operate',
   </div>
 )}
 
+{kind === 'rollback' && (
+  <div class="ca rb" role="img" aria-label="A new version runs on one of five pods. Prometheus checks its errors and speed. If they are fine, it reaches all pods. If not, the old version comes back.">
+    <p class="box new">New version<br /><small>on 1 of 5 pods</small></p>
+    <span class="link down"></span>
+    <p class="box judge">Prometheus<br /><small>checks errors and speed</small></p>
+    <span class="link down one"></span><span class="link down two"></span>
+    <p class="box fine">Fine<br /><small>all pods get it</small></p>
+    <p class="box bad">Bad<br /><small>old version comes back</small></p>
+  </div>
+)}
+
 {kind === 'cost' && (
   <div class="ca" role="img" aria-label="Costs and resources are read from AWS. Fixed rules find the waste and calculate the savings. The report uses standard sentences. An optional AI step explains the findings, and its text is checked.">
     <p class="box read">Costs and resources from AWS</p>
@@ -78,6 +89,10 @@ const colors = ['plan', 'code', 'build', 'test', 'release', 'deploy', 'operate',
   .read, .rules, .report { grid-column: 1 / -1; border-width: 2.5px; }
   .read, .rules, .report { border-color: var(--operate); }
   .ai { border-style: dashed; border-color: var(--muted); }
+
+  .rb .new, .rb .judge { grid-column: 1 / -1; border-width: 2.5px; }
+  .rb .new { border-color: var(--release); } .rb .judge { border-color: var(--monitor); }
+  .rb .fine { border-color: var(--operate); } .rb .bad { border-color: var(--code); }
 
   .hs { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1.15fr); }
   .pipe { grid-column: 1 / -1; border-color: var(--deploy); border-width: 2.5px; }

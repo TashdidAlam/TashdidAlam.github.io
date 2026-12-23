@@ -10,7 +10,7 @@ export const profile = {
   night: {
     headline: "My pipelines sleep. I don't.",
     intro:
-      "Hi, I'm Tashdid, Azure Automation Engineer at BRAC IT by day. By night I study for the AWS Solutions Architect Professional and CKA exams, and build a Kubernetes setup that rolls back its own bad releases.",
+      "Hi, I'm Tashdid, Azure Automation Engineer at BRAC IT by day. By night I study for the AWS Solutions Architect Professional and CKA exams. My latest build is a Kubernetes setup that rolls back its own bad releases.",
   },
   description:
     'Tashdid Alam is an Azure Automation Engineer in Dhaka with 4+ years in cloud and DevOps, 7 certifications, and projects in AWS, Terraform, Bicep, GitOps and Kubernetes.',
