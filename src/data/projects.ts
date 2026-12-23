@@ -8,6 +8,14 @@ export const projects = [
     diagram: 'devsecops',
   },
   {
+    title: 'AWS cost advisor',
+    text: 'A Python tool that finds AWS resources that cost money without being used. Fixed rules find the waste and calculate the possible savings. An optional AI step only explains the findings, and its text is checked for made-up amounts and resource names. The tool never changes anything in the account.',
+    note: "The rules and the report ran on a real AWS account. The AI step is only tested with sample answers, because AWS didn't approve access to the model.",
+    tools: ['Python', 'boto3', 'AWS Cost Explorer', 'pytest', 'GitHub Actions'],
+    url: 'https://github.com/TashdidAlam/cost-advisor',
+    diagram: 'cost',
+  },
+  {
     title: 'Azure hub-spoke secure workload',
     text: 'A private Azure platform in modular Bicep. App Service, Azure SQL, Data Factory and Databricks sit behind Private Endpoints, and the hub holds Bastion, Firewall and private DNS. An Azure DevOps pipeline lints the code, previews changes with What-If, and deploys to dev, staging and production.',
     note: 'Tested live in Azure, then torn down to keep the bill happy.',

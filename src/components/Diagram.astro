@@ -17,6 +17,19 @@ const colors = ['red', 'orange', 'teal', 'blue', 'violet', 'pink'];
   </div>
 )}
 
+{kind === 'cost' && (
+  <div class="ca" role="img" aria-label="Costs and resources are read from AWS. Fixed rules find the waste and calculate the savings. The report uses standard sentences. An optional AI explanation with a text check is built, but has not run with a real model.">
+    <p class="box read">Costs and resources from AWS</p>
+    <span class="link down"></span>
+    <p class="box rules">Fixed rules<br /><small>find waste, calculate savings</small></p>
+    <span class="link down one"></span><span class="link down two"></span>
+    <p class="box">Standard sentences</p>
+    <p class="box ai">AI text and check<br /><small>optional, not run live</small></p>
+    <span class="link down one"></span><span class="link down two"></span>
+    <p class="box report">Report</p>
+  </div>
+)}
+
 {kind === 'hub-spoke' && (
   <div class="hs" role="img" aria-label="An Azure DevOps pipeline deploys Bicep code to a hub network and a spoke network. The two networks are peered, and the spoke's services sit behind Private Endpoints.">
     <p class="box pipe">Azure DevOps pipeline</p>
@@ -55,6 +68,14 @@ const colors = ['red', 'orange', 'teal', 'blue', 'violet', 'pink'];
   .ds { display: grid; width: min(100%, 260px); justify-self: center; }
   .ds .box { border-width: 2.5px; }
   .ds .link.down { height: 18px; grid-column: auto; }
+
+  .ca { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; width: min(100%, 340px); justify-self: center; }
+  .ca .box { display: grid; align-content: center; }
+  .ca .link.down { height: 20px; grid-column: 1 / -1; }
+  .ca .link.one { grid-column: 1; } .ca .link.two { grid-column: 2; }
+  .read, .rules, .report { grid-column: 1 / -1; border-width: 2.5px; }
+  .read { border-color: var(--orange); } .rules { border-color: var(--teal); } .report { border-color: var(--blue); }
+  .ai { border-style: dashed; border-color: var(--muted); }
 
   .hs { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1.15fr); }
   .pipe { grid-column: 1 / -1; border-color: var(--violet); border-width: 2.5px; }
