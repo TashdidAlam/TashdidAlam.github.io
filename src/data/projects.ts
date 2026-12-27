@@ -20,6 +20,15 @@ export const projects: { title: string; text: string; note: string; tools: strin
     stages: ['release', 'monitor'],
   },
   {
+    title: 'Stack Radar',
+    text: 'A news portal that shows which security, AI and cloud news affects the tools you use. It finds the tools and security holes in each story and puts the most urgent ones first. I planned it and led a team of AI agents that built it through reviewed pull requests. GitHub Actions brings it to Amazon EKS, tests it there and removes it again.',
+    note: '',
+    tools: ['Amazon EKS', 'Kubernetes', 'Terraform', 'Helm', 'GitHub Actions', 'Python', 'React', 'PostgreSQL'],
+    url: 'https://github.com/TashdidAlam/stack-radar',
+    diagram: 'radar',
+    stages: ['plan', 'build', 'test', 'deploy'],
+  },
+  {
     title: 'AWS cost advisor',
     text: 'A Python tool that finds AWS resources that cost money without being used. Fixed rules find the waste and calculate the possible savings. An optional AI step only explains the findings, and its text is checked for made-up amounts and resource names.',
     note: '',

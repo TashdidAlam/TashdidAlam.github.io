@@ -29,6 +29,23 @@ const colors = ['plan', 'code', 'build', 'test', 'release', 'deploy', 'operate',
   </div>
 )}
 
+{kind === 'radar' && (
+  <div class="ra" role="img" aria-label="GitHub Actions creates an Amazon EKS cluster, tests the portal and removes the cluster. In the cluster, the fetcher reads news feeds, the matcher finds tools and security holes, PostgreSQL stores the stories, and the web app shows what affects you.">
+    <p class="box run">GitHub Actions<br /><small>creates, tests, removes</small></p>
+    <span class="link down"></span>
+    <div class="net eks">
+      <b>Amazon EKS</b>
+      <p class="box">Fetcher<br /><small>reads news feeds</small></p>
+      <span class="link across"></span>
+      <p class="box">Matcher<br /><small>finds tools and holes</small></p>
+      <span class="link down"></span>
+      <p class="box db">PostgreSQL</p>
+      <span class="link down"></span>
+      <p class="box db web">Web app<br /><small>what affects you comes first</small></p>
+    </div>
+  </div>
+)}
+
 {kind === 'cost' && (
   <div class="ca" role="img" aria-label="Costs and resources are read from AWS. Fixed rules find the waste and calculate the savings. The report uses standard sentences. An optional AI step explains the findings, and its text is checked.">
     <p class="box read">Costs and resources from AWS</p>
@@ -100,6 +117,16 @@ const colors = ['plan', 'code', 'build', 'test', 'release', 'deploy', 'operate',
   .net { border: 2.5px solid var(--code); border-radius: 12px; padding: 12px; display: grid; gap: 7px; align-content: start; background: var(--bg); }
   .net b { font-family: var(--display); }
   .net small { margin-top: -7px; }
+
+  .ra { display: grid; width: min(100%, 380px); justify-self: center; }
+  .run { border-color: var(--deploy); border-width: 2.5px; }
+  .ra .link.down { height: 16px; grid-column: 1 / -1; }
+  .eks { grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr); gap: 0; border-color: var(--operate); }
+  .eks b { grid-column: 1 / -1; margin-bottom: 7px; }
+  .eks small { margin-top: 0; }
+  .eks .box { display: grid; align-content: center; }
+  .eks .db { grid-column: 1 / -1; }
+  .eks .web { border-color: var(--monitor); border-width: 2.5px; }
 
   .go { display: grid; grid-template-columns: auto minmax(20px, 1fr) auto minmax(20px, 1fr) auto; align-items: center; }
   .git { border: 2.5px solid var(--code); } .argo { border: 2.5px solid var(--deploy); }
