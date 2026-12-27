@@ -8,7 +8,7 @@ export const projects: { title: string; text: string; note: string; tools: strin
     tools: ['AWS', 'Terraform', 'GitHub Actions', 'ECS Fargate', 'CodeQL', 'Cosign', 'OWASP ZAP'],
     url: 'https://github.com/TashdidAlam/platform-app',
     diagram: 'devsecops',
-    stages: ['build', 'test', 'release', 'deploy'],
+    stages: ['plan', 'code', 'build', 'test', 'release', 'deploy'],
   },
   {
     title: 'Self-healing Kubernetes releases',
@@ -17,7 +17,7 @@ export const projects: { title: string; text: string; note: string; tools: strin
     tools: ['Kubernetes', 'Argo CD', 'Argo Rollouts', 'Prometheus', 'Grafana', 'Helm', 'k6'],
     url: 'https://github.com/TashdidAlam/release-guard',
     diagram: 'rollback',
-    stages: ['release', 'monitor'],
+    stages: ['code', 'build', 'test', 'release', 'deploy', 'operate', 'monitor'],
   },
   {
     title: 'Stack Radar',
@@ -26,7 +26,7 @@ export const projects: { title: string; text: string; note: string; tools: strin
     tools: ['Amazon EKS', 'Kubernetes', 'Terraform', 'Helm', 'GitHub Actions', 'Python', 'React', 'PostgreSQL'],
     url: 'https://github.com/TashdidAlam/stack-radar',
     diagram: 'radar',
-    stages: ['plan', 'build', 'test', 'deploy'],
+    stages: ['plan', 'code', 'build', 'test', 'release', 'deploy'],
   },
   {
     title: 'AWS cost advisor',
@@ -35,7 +35,7 @@ export const projects: { title: string; text: string; note: string; tools: strin
     tools: ['Python', 'boto3', 'AWS Cost Explorer', 'pytest', 'GitHub Actions'],
     url: 'https://github.com/TashdidAlam/cost-advisor',
     diagram: 'cost',
-    stages: ['operate'],
+    stages: ['code', 'test', 'operate'],
   },
   {
     title: 'Azure hub-spoke secure workload',
@@ -44,7 +44,7 @@ export const projects: { title: string; text: string; note: string; tools: strin
     tools: ['Bicep', 'Azure DevOps', 'Private Endpoints', 'Azure Policy', 'PowerShell'],
     url: 'https://github.com/TashdidAlam/azure-hub-spoke-bicep/tree/main/azure-secure-workload',
     diagram: 'hub-spoke',
-    stages: ['plan', 'code', 'deploy'],
+    stages: ['plan', 'code', 'test', 'deploy', 'monitor'],
   },
   {
     title: 'SecureFin GitOps',
@@ -53,7 +53,7 @@ export const projects: { title: string; text: string; note: string; tools: strin
     tools: ['Argo CD', 'Helm', 'AKS', 'GitHub Actions'],
     url: 'https://github.com/TashdidAlam/secureFin-gitops',
     diagram: 'gitops',
-    stages: ['code', 'deploy'],
+    stages: ['code', 'test', 'release', 'deploy', 'operate'],
   },
   {
     title: 'KodeKloud Engineer tasks',
