@@ -21,7 +21,7 @@ export const projects: { title: string; text: string; note: string; tools: strin
   },
   {
     title: 'Stack Radar',
-    text: 'A news portal that shows which security, AI and cloud news affects the tools you use. It finds the tools and security holes in each story and puts the most urgent ones first. I planned it and led a team of AI agents that built it through reviewed pull requests. GitHub Actions brings it to Amazon EKS, tests it there and removes it again.',
+    text: 'A dashboard for security, AI and cloud news. You choose the tools you use, from a list of 95, and it shows what to do today: security holes, support that ends, new patches and provider problems. It reads 64 news feeds without any AI model. Version 1 was built by a team of AI agents that I planned and led, and ran as a demo on Amazon EKS. I built version 2.0 with Claude, in pull requests that I merged.',
     note: '',
     tools: ['Amazon EKS', 'Kubernetes', 'Terraform', 'Helm', 'GitHub Actions', 'Python', 'React', 'PostgreSQL'],
     url: 'https://github.com/TashdidAlam/stack-radar',
